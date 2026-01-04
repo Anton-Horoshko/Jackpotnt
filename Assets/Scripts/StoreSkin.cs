@@ -15,6 +15,9 @@ public class StoreSkin : MonoBehaviour
     public int skinId;
     public int skinPrice = 1000;
 
+    [Header("Sound")]
+    public AudioClip buySound;
+
     void Start()
     {
         if (IsSkinBought(skinId))
@@ -37,7 +40,7 @@ public class StoreSkin : MonoBehaviour
             PlayerPrefs.SetInt("Skin_" + skinId, 1);
             buyButton.gameObject.SetActive(false);
             equipButton.gameObject.SetActive(true);
-
+            SoundFXManager.Instance.PlaySound(buySound, 1f);
         }
     }
 

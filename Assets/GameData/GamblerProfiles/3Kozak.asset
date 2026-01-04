@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c40671bba0df48890c831f5c6a045, type: 3}
+  m_Name: 3Kozak
+  m_EditorClassIdentifier: 
+  characterName: SteppeWolf
+  startMoney: 3000
+  baseBet: 400
+  portrait: {fileID: 21300000, guid: ad7560541e927d242b3f16bd11930344, type: 3}
+  gameSprite: {fileID: 21300000, guid: ad7560541e927d242b3f16bd11930344, type: 3}
+  background: {fileID: 0}
+  stars: {fileID: 21300000, guid: 5c0f97ef9deaf634a968840aec954e76, type: 3}
+  startMood: 0.4
+  patience: 0.7
+  stress: 0.1
+  riskiness: 0
+  onEnterLines:
+  - Fate favors the brave.
+  - "I\u2019ve faced worse odds than this."
+  - Let the spirits decide.

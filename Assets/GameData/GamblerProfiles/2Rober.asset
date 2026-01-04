@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c40671bba0df48890c831f5c6a045, type: 3}
+  m_Name: 2Rober
+  m_EditorClassIdentifier: 
+  characterName: NightPocket
+  startMoney: 350
+  baseBet: 50
+  portrait: {fileID: 21300000, guid: 950c3fcca70aea54ab757a3b4dffb485, type: 3}
+  gameSprite: {fileID: 21300000, guid: 950c3fcca70aea54ab757a3b4dffb485, type: 3}
+  background: {fileID: 0}
+  stars: {fileID: 21300000, guid: bc875cfd2be70964589b5ed636245225, type: 3}
+  startMood: 0.8
+  patience: 0.45
+  stress: 0.1125
+  riskiness: 0
+  onEnterLines:
+  - Heh, easy money.
+  - "I\u2019ve stolen worse things than luck."
+  - "Don\u2019t blink. That\u2019s when it hits."

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e8c40671bba0df48890c831f5c6a045, type: 3}
+  m_Name: 1SchoolKid
+  m_EditorClassIdentifier: 
+  characterName: BassLine
+  startMoney: 150
+  baseBet: 25
+  portrait: {fileID: 21300000, guid: 94ab1fd27a21931499c31a3ac040e7c4, type: 3}
+  gameSprite: {fileID: 21300000, guid: 94ab1fd27a21931499c31a3ac040e7c4, type: 3}
+  background: {fileID: 0}
+  stars: {fileID: 21300000, guid: 9803b9381c187c141b2276caba287eb5, type: 3}
+  startMood: 0.5
+  patience: 0.5
+  stress: 0.1
+  riskiness: 0
+  onEnterLines:
+  - Hold on, this beat feels lucky.
+  - "If I win, I\u2019m clipping this."
+  - "Okay\u2026 that was kinda fire."

@@ -2,16 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EarningsAnimation : MonoBehaviour
 {
     public Animator animator;
     public TMP_Text earningText;
 
+    public SlotMachine slotMachine;
+
     void Start()
     {
-        if (GlobalMoney.Instance.earning != 0)
-            Trigger("EnterMainMenu");
+        var isMenuScene = SceneManager.GetActiveScene().name == "MenuScene";
+
+        if (GlobalMoney.Instance.earning != 0 && isMenuScene)
+            Trigger("Earn");
     }
 
     public void Trigger(string triggerName)
@@ -23,6 +28,15 @@ public class EarningsAnimation : MonoBehaviour
             else
                 earningText.text =GlobalMoney.Instance.earning.ToString();
             animator.SetTrigger(triggerName);
+        }
+    }
+
+    public void ShowEarning()
+    {
+        if(animator != null)
+        {
+            earningText.text = "+" + slotMachine.currentGambler.data.baseBet;
+            animator.SetTrigger("Earn");
         }
     }
 }

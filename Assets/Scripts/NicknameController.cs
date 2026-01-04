@@ -41,7 +41,7 @@ public class NicknameController : MonoBehaviour
     void Start()
     {
         nicknameInput.characterLimit = maxLength;
-        errorText.gameObject.SetActive(false);
+        //errorText.gameObject.SetActive(false);
 
         // Если ник уже есть — подставляем его
         if (PlayerPrefs.HasKey(NicknameKey))
@@ -69,14 +69,14 @@ public class NicknameController : MonoBehaviour
         // Только буквы и цифры
         if (!Regex.IsMatch(nickText, @"^[a-zA-Z0-9а-яА-Я]+$"))
         {
-            ShowText("Только буквы и цифры");
+            ShowText("Letters and numbers only");
             return;
         }
 
         // Минимальная длина
         if (nickText.Length < minLength)
         {
-            ShowText($"Минимум {minLength} символа");
+            ShowText($"At least {minLength} characters");
             return;
         }
 
@@ -85,7 +85,7 @@ public class NicknameController : MonoBehaviour
         {
             if (nickText.ToLower().Contains(word))
             {
-                ShowText("Недопустимое имя");
+                ShowText("Invalid nickname");
                 return;
             }
         }
@@ -94,23 +94,16 @@ public class NicknameController : MonoBehaviour
         PlayerPrefs.SetString(NicknameKey, nickText);
         PlayerPrefs.Save();
 
-        ShowText("Твое имя - " + nickText);
+        ShowText("Your name is " + nickText);
         nickname.text = nickText;
         nicknamePanel.SetActive(false);
-        Debug.Log("Ник сохранён / обновлён: " + nickText);
+        Debug.Log("Nickname saved: " + nickText);
     }
 
     private void ShowText(string message)
     {
         errorText.text = message;
         errorText.gameObject.SetActive(true);
-    }
-
-    // Для тестов или кнопки "Изменить ник"
-    public void EditNickname()
-    {
-        nicknamePanel.SetActive(true);
-        nicknameInput.ActivateInputField();
     }
 
     // Полный сброс

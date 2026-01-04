@@ -40,10 +40,10 @@ public class InfoCanvasManager : MonoBehaviour
 
         nameText.text = data.characterName;
         moneyText.text = $"Money: {gambler.wallet.Balance}";
-        moodText.text = $"Mood: {slotMachine.gamblerMood.Mood * 100:F2} / 100";
+        moodText.text = $"Mood: {slotMachine.gamblerMood.Mood * 100:F1} / 100";
         baseBetText.text = $"Base Bet: {data.baseBet}";
-        patienceText.text = $"Patience: {data.patience}";
-        stressText.text = $"Stress: {data.stress}";
+        patienceText.text = $"Patience: {(data.patience * 100) / 3:F1}";
+        stressText.text = $"Stress: {data.stress * 100:F1}";
         SayRandom(data.onEnterLines);
     }
 
@@ -52,7 +52,7 @@ public class InfoCanvasManager : MonoBehaviour
         if (currentGambler == null) return;
 
         moneyText.text = $"Money: {currentGambler.wallet.Balance}";
-        moodText.text = $"Mood: {slotMachine.gamblerMood.Mood * 100:F2} / 100";
+        moodText.text = $"Mood: {slotMachine.gamblerMood.Mood * 100:F1} / 100";
     }
 
     public void SayRandom(string[] lines)

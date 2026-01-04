@@ -18,11 +18,14 @@ public class CharacterUI : MonoBehaviour
     public Vector3 shadowStartPoint = new Vector2(-1118f, -546f);
     public Vector3 shadowEndPoint = new Vector2(1300f, -546f);
 
+    public AudioClip enterClip;
+
     private bool isPlaying = false;
 
     public void ShowIntro()
     {
         if (isPlaying) return;
+        SoundFXManager.Instance.PlaySound(enterClip, 1.0f);
         StartCoroutine(ShowRoutine());
     }
 

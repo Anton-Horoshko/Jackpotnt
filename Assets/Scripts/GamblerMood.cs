@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,6 +13,9 @@ public class GamblerMood : MonoBehaviour
     public float Mood { get; private set; }
     public Image faceImage;
     public List<Sprite> faceSprites;
+
+    public bool isGameOver;
+    public GameObject lostSprite;
 
     public event Action<float> OnMoodChanged;
 
@@ -28,23 +32,33 @@ public class GamblerMood : MonoBehaviour
         CheckMoodZero();
         SetFaceImageByMood();
     }
-
     public void ChangeMoodLevel(float amount)
     {
+        if (isGameOver) return;
+
         Mood = Mathf.Clamp01(Mood + amount);
         OnMoodChanged?.Invoke(Mood);
-        CheckMoodZero();
+
+        if (Mood <= 0f)
+        {
+            isGameOver = true;
+            StartCoroutine(CheckMoodZero());
+        }
+
         SetFaceImageByMood();
     }
 
-    private void CheckMoodZero()
+    private IEnumerator CheckMoodZero()
     {
-        if (Mood <= 0f)
-        {
-            switchScene.GoToScene(0);
-            Debug.Log("проигрыш. јзарт пропал.");
-        }
+        lostSprite.SetActive(true);
+
+        Debug.Log("проигрыш. јзарт пропал.");
+
+        yield return new WaitForSeconds(2.5f);
+
+        switchScene.GoToScene(0);
     }
+
     private void SetFaceImageByMood()
     {
         if (faceSprites == null || faceSprites.Count == 0)

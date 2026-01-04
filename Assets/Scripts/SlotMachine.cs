@@ -14,25 +14,39 @@ public class SlotMachine : MonoBehaviour
 
     public Gambler currentGambler;
     public GamblerMood gamblerMood;
-    public SpawnEffect fireEffectOnWin;
     public CharacterManager characterManager;
     public Wallet wallet;
+    public SpawnEffect fireEffectOnWin;
+    public EarningsAnimation earningsAnimation;
 
+    [Header("Sounds")]
+    public AudioClip slotSpinAudioClip;
+    public AudioClip leverSoundAudioClip;
+    public AudioClip[] winAudioClips;
+    public AudioClip[] loseAudioClips;
+
+    [Header("Slot Machine Settings")]
     public Reel[] reels;
     public float spinTime = 2f;
     public float spinSpeed = -720f;
     public float delayBetweenReels = 0.5f;
     public int repeatChance = 1;
-    public int baseBet = 25;
+    //public int baseBet = 25;
     private bool isSpinning = false;
 
     public void Spin()
     {
+        SoundFXManager.Instance.PlaySound(leverSoundAudioClip, 1f);
+
         if (isSpinning)
             return;
 
-        currentGambler.wallet.Spend(baseBet);
-        wallet.Add(baseBet);
+        earningsAnimation.ShowEarning();
+
+        SoundFXManager.Instance.PlaySound(slotSpinAudioClip, 1f);
+
+        currentGambler.wallet.Spend(currentGambler.data.baseBet);
+        wallet.Add(currentGambler.data.baseBet);
 
         if (currentGambler == null)
         {
@@ -124,6 +138,7 @@ public class SlotMachine : MonoBehaviour
         {
             Debug.Log("Джекпот! Все 3 символа совпали!");
             MakeEffects();
+            SoundFXManager.Instance.PlayRandomSoundFXClip(winAudioClips, 1f);
             currentGambler.wallet.Add(jackpot);
             wallet.Spend(jackpot);
             gamblerMood.ChangeMoodLevel(currentGambler.data.patience);
@@ -132,6 +147,7 @@ public class SlotMachine : MonoBehaviour
         {
             Debug.Log("Выигрыш! Совпали 2 символа.");
             MakeEffects();
+            SoundFXManager.Instance.PlayRandomSoundFXClip(winAudioClips, 1f);
             currentGambler.wallet.Add(doubleWin);
             wallet.Spend(doubleWin);
             gamblerMood.ChangeMoodLevel(currentGambler.data.patience / 3);
@@ -139,11 +155,13 @@ public class SlotMachine : MonoBehaviour
         else
         {
             Debug.Log("Проигрыш.");
+            SoundFXManager.Instance.PlayRandomSoundFXClip(loseAudioClips, 1f);
             gamblerMood.ChangeMoodLevel(-currentGambler.data.stress);
             if (currentGambler.wallet.Balance <= 0) 
             {
                 currentGambler.Leave();
-                characterManager.SpawnNext();
+                if (!gamblerMood.isGameOver)
+                    characterManager.SpawnNext();
             }
         }
     }

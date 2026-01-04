@@ -149,7 +149,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -226, y: 699}
+  m_AnchoredPosition: {x: -13, y: 676}
   m_SizeDelta: {x: 439, y: 376}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1450922568457597986
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9ef3630d1f83d7940ab7e7c08f831387, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0c54c31adfb5bd34895aaba1ae91a0ae, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -334,8 +334,9 @@ MonoBehaviour:
 
     New TextNew Text New'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f17239d3e51ca874087b181c5d73d28c, type: 2}
+  m_sharedMaterial: {fileID: 4600892008376481277, guid: f17239d3e51ca874087b181c5d73d28c,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -359,7 +360,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 51.45
+  m_fontSize: 65.85
   m_fontSizeBase: 41.5
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -367,7 +368,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_wordSpacing: 0
@@ -395,7 +396,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -137.54073, y: -33.117584, z: -199.11412, w: -108.35824}
+  m_margin: {x: -317.9684, y: -33.117584, z: -415.31354, w: -92.69604}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -643,6 +644,7 @@ MonoBehaviour:
   onScreenPosition: {x: 0, y: 0}
   shadowStartPoint: {x: -1118, y: -546, z: 0}
   shadowEndPoint: {x: 1300, y: -546, z: 0}
+  enterClip: {fileID: 8300000, guid: aa12f508db13b064e8bedc31ddec7863, type: 3}
 --- !u!1 &7877381813737504567
 GameObject:
   m_ObjectHideFlags: 0
@@ -710,8 +712,9 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f17239d3e51ca874087b181c5d73d28c, type: 2}
+  m_sharedMaterial: {fileID: 4600892008376481277, guid: f17239d3e51ca874087b181c5d73d28c,
+    type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -742,7 +745,7 @@ MonoBehaviour:
   m_fontSizeMin: 36
   m_fontSizeMax: 100
   m_fontStyle: 1
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
